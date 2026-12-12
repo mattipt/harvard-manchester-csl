@@ -100,13 +100,13 @@ Most sources map directly using Zotero's native UI fields. Use Zotero's Extra fi
 
 All fixture records in `tests/fixtures/` are synthetic, standalone bibliographic entries licensed under MIT.
 
-Requirements: `python3` (stdlib only), `pandoc` (3.x with `--citeproc`), `xmllint`, the official CSL v1.0.2 RelaxNG schemas (`csl.rng` and `csl-repository.rng`), and optionally `node` with the `citeproc` npm package plus `locales-en-GB.xml` for cross-engine `citeproc-js` parity checks.
+Requirements: `python3` (stdlib only), `pandoc` (3.x with `--citeproc`), `xmllint`, `jing` with the official CSL 1.0.2 RelaxNG schemas (`csl.rnc` and `csl-repository.rnc` from `citation-style-language/schema`), and optionally `node` with the `citeproc` npm package plus `locales-en-GB.xml` for cross-engine `citeproc-js` parity checks.
 
 ```bash
 # Validate XML well-formedness and official CSL 1.0.2 RelaxNG schemas
 xmllint --noout harvard-manchester.csl
-xmllint --noout --relaxng /path/to/csl.rng harvard-manchester.csl
-xmllint --noout --relaxng /path/to/csl-repository.rng harvard-manchester.csl
+jing -c /path/to/csl.rnc harvard-manchester.csl
+jing -c /path/to/csl-repository.rnc harvard-manchester.csl
 
 # Run XML, macro integrity, CSL-JSON fixture, and Zotero/BibLaTeX compatibility tests
 python3 -m unittest discover -s tests -v

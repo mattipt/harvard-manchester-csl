@@ -9,12 +9,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc libxml2-utils
+          sudo apt-get install -y pandoc libxml2-utils jing
 
       - name: Validate CSL XML well-formedness
         run: xmllint --noout harvard-manchester.csl
@@ -22,8 +22,8 @@ jobs:
       - name: Validate against official CSL 1.0.2 RelaxNG schemas
         run: |
           git clone --depth 1 --branch v1.0.2 https://github.com/citation-style-language/schema.git /tmp/csl-schema
-          xmllint --noout --relaxng /tmp/csl-schema/schemas/styles/csl.rng harvard-manchester.csl
-          xmllint --noout --relaxng /tmp/csl-schema/schemas/styles/csl-repository.rng harvard-manchester.csl
+          jing -c /tmp/csl-schema/schemas/styles/csl.rnc harvard-manchester.csl
+          jing -c /tmp/csl-schema/schemas/styles/csl-repository.rnc harvard-manchester.csl
 
       - name: Run CSL TDD test suite
         run: python3 -m unittest discover -s tests -v
