@@ -1,0 +1,52 @@
+{
+  "suite": "07-legal-and-standards",
+  "description": "Acts of Parliament / Statutes, Law reports / neutral-citation cases, and legislative hearings.",
+  "cases": [
+    {
+      "id": "statute_case_and_hearing",
+      "spec_ref": "statute, legal-case, hearing, year-inside-title, doi-first",
+      "items": [
+        {
+          "id": "statute_2021",
+          "type": "legislation",
+          "title": "Clean Energy Act 2021",
+          "issued": {"date-parts": [[2021]]},
+          "URL": "https://example.org/acts/2021",
+          "accessed": {"date-parts": [[2023, 9, 15]]}
+        },
+        {
+          "id": "legal_case_2020",
+          "type": "legal_case",
+          "title": "Tax Authority v. Sterling",
+          "issued": {"date-parts": [[2020]]},
+          "authority": "High Court of Justice",
+          "number": "CH/2020/APP/0412",
+          "container-title": "OpenLaw",
+          "URL": "https://example.org/cases/2020-412",
+          "accessed": {"date-parts": [[2021, 5, 18]]}
+        },
+        {
+          "id": "hearing_committee_2024",
+          "type": "hearing",
+          "publisher-place": "Parliamentary Committee",
+          "title": "Banking supervision and capital adequacy",
+          "issued": {"date-parts": [[2024]]},
+          "section": "Treasury Sub-Committee",
+          "number": "118-42",
+          "publisher": "Parliamentary Publishing Office",
+          "DOI": "10.5555/hearing.118.42"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@statute_2021]", "expected": "(<em>Clean Energy Act 2021</em>)"},
+        {"markdown": "[@legal_case_2020]", "expected": "(‘Tax Authority v. Sterling’, 2020)"},
+        {"markdown": "[@hearing_committee_2024]", "expected": "(<em>Banking supervision and capital adequacy</em>, 2024)"}
+      ],
+      "expected_bibliography": [
+        "<em>Banking supervision and capital adequacy</em> (2024). Parliamentary Committee, Treasury Sub-Committee, (118-42) Parliamentary Publishing Office. https://doi.org/10.5555/hearing.118.42.",
+        "<em>Clean Energy Act 2021</em>. Available at: https://example.org/acts/2021 (Accessed: 15 September 2023).",
+        "‘Tax Authority v. Sterling’ (2020). High Court of Justice, Case: CH/2020/APP/0412. <em>OpenLaw</em>. Available at: https://example.org/cases/2020-412 (Accessed: 18 May 2021)."
+      ]
+    }
+  ]
+}

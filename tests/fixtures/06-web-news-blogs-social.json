@@ -1,0 +1,96 @@
+{
+  "suite": "06-web-news-blogs-social",
+  "description": "Webpages, blogs, newspaper articles, social media posts, and podcasts.",
+  "cases": [
+    {
+      "id": "webpage_and_blog",
+      "spec_ref": "webpage, blog, unpadded-access-date, doi-first",
+      "items": [
+        {
+          "id": "webpage_2023",
+          "type": "webpage",
+          "author": [{"literal": "Global Policy Forum"}],
+          "issued": {"date-parts": [[2023]]},
+          "title": "Sustainable development benchmarks",
+          "URL": "https://example.org/goals",
+          "accessed": {"date-parts": [[2023, 9, 7]]}
+        },
+        {
+          "id": "blog_post_2022",
+          "type": "post-weblog",
+          "author": [{"literal": "Research Methods Hub"}],
+          "issued": {"date-parts": [[2022, 8, 5]]},
+          "title": "Getting started with reference managers",
+          "container-title": "Open Scholarship Notes",
+          "URL": "https://example.org/blog/reference-managers",
+          "accessed": {"date-parts": [[2024, 11, 16]]}
+        }
+      ],
+      "citations": [
+        {"markdown": "[@webpage_2023]", "expected": "(Global Policy Forum, 2023)"},
+        {"markdown": "[@blog_post_2022]", "expected": "(Research Methods Hub, 2022)"}
+      ],
+      "expected_bibliography": [
+        "Global Policy Forum (2023). <em>Sustainable development benchmarks</em>. Available at: https://example.org/goals (Accessed: 7 September 2023).",
+        "Research Methods Hub (2022). ‘Getting started with reference managers’, <em>Open Scholarship Notes</em>, 5 August 2022. Available at: https://example.org/blog/reference-managers (Accessed: 16 November 2024)."
+      ]
+    },
+    {
+      "id": "newspaper_social_media_and_podcast",
+      "spec_ref": "newspaper, podcast, social, publication-title",
+      "items": [
+        {
+          "id": "news_online_2023",
+          "type": "article-newspaper",
+          "author": [{"family": "Corbin", "given": "Arthur"}],
+          "issued": {"date-parts": [[2023, 1, 25]]},
+          "title": "Six lifestyle measures linked to cognitive health in longitudinal study",
+          "container-title": "The Daily Chronicle",
+          "URL": "https://example.org/news/2023/cognitive-health",
+          "accessed": {"date-parts": [[2023, 9, 25]]}
+        },
+        {
+          "id": "news_print_2026",
+          "type": "article-newspaper",
+          "author": [{"family": "Vance", "given": "Graham"}],
+          "issued": {"date-parts": [[2026, 3, 12]]},
+          "title": "Bond yields signal policy shift",
+          "container-title": "Financial Gazette",
+          "page": "14"
+        },
+        {
+          "id": "social_video_2021",
+          "type": "post",
+          "author": [{"literal": "Northbridge Science Archive"}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "Exploring medieval manuscripts online",
+          "genre": "Video Channel",
+          "URL": "https://example.org/videos/manuscripts-2021",
+          "accessed": {"date-parts": [[2022, 11, 15]]}
+        },
+        {
+          "id": "podcast_2022",
+          "type": "broadcast",
+          "author": [{"literal": "Global Radio Service"}],
+          "issued": {"date-parts": [[2022, 6, 2]]},
+          "title": "Do we need orbital research stations?",
+          "genre": "Podcast",
+          "URL": "https://example.org/podcasts/orbital-stations",
+          "accessed": {"date-parts": [[2022, 9, 2]]}
+        }
+      ],
+      "citations": [
+        {"markdown": "[@news_online_2023]", "expected": "(Corbin, 2023)"},
+        {"markdown": "[@news_print_2026]", "expected": "(Vance, 2026)"},
+        {"markdown": "[@social_video_2021]", "expected": "(Northbridge Science Archive, 2021)"},
+        {"markdown": "[@podcast_2022]", "expected": "(Global Radio Service, 2022)"}
+      ],
+      "expected_bibliography": [
+        "Corbin, A. (2023). ‘Six lifestyle measures linked to cognitive health in longitudinal study’, <em>The Daily Chronicle</em>, 25 January. Available at: https://example.org/news/2023/cognitive-health (Accessed: 25 September 2023).",
+        "Global Radio Service (2022). <em>Do we need orbital research stations?</em> [Podcast]. 2 June. Available at: https://example.org/podcasts/orbital-stations (Accessed: 2 September 2022).",
+        "Northbridge Science Archive (2021). <em>Exploring medieval manuscripts online</em> [Video Channel]. Available at: https://example.org/videos/manuscripts-2021 (Accessed: 15 November 2022).",
+        "Vance, G. (2026). ‘Bond yields signal policy shift’, <em>Financial Gazette</em>, 12 March, p. 14."
+      ]
+    }
+  ]
+}

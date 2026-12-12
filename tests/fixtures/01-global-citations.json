@@ -1,0 +1,217 @@
+{
+  "suite": "01-global-citations",
+  "description": "Global in-text citation rules: author counts, locators, narrative vs parenthetical, chronological sorting, disambiguation, missing author/date, corporate names.",
+  "cases": [
+    {
+      "id": "author_counts_parenthetical_and_narrative",
+      "spec_ref": "global-citations, et-al-thresholds, narrative-vs-parenthetical",
+      "items": [
+        {
+          "id": "one",
+          "type": "book",
+          "author": [{"family": "Bramwell", "given": "Claire"}],
+          "issued": {"date-parts": [[2022]]},
+          "title": "Corporate accountability in practice",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "two",
+          "type": "book",
+          "author": [
+            {"family": "Kovacs", "given": "Eva"},
+            {"family": "Nolan", "given": "David"}
+          ],
+          "issued": {"date-parts": [[2011]]},
+          "title": "Industrial resource management",
+          "publisher-place": "Bristol",
+          "publisher": "Avon Academic"
+        },
+        {
+          "id": "three",
+          "type": "book",
+          "author": [
+            {"family": "Patel", "given": "Priya"},
+            {"family": "Okafor", "given": "Chidi"},
+            {"family": "Lindholm", "given": "Sara"}
+          ],
+          "issued": {"date-parts": [[2019]]},
+          "title": "Urban policy and wellbeing",
+          "publisher-place": "Leeds",
+          "publisher": "Pennine Press"
+        },
+        {
+          "id": "four",
+          "type": "article-journal",
+          "author": [
+            {"family": "Morales", "given": "Elena"},
+            {"family": "Alpha", "given": "Alan"},
+            {"family": "Beta", "given": "Beth"},
+            {"family": "Gamma", "given": "Greg"}
+          ],
+          "issued": {"date-parts": [[2019]]},
+          "title": "Regional climate resilience metrics",
+          "container-title": "Applied Environmental Studies",
+          "volume": "10",
+          "issue": "2",
+          "page": "10-20"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@one]", "expected": "(Bramwell, 2022)"},
+        {"markdown": "@one", "expected": "Bramwell (2022)"},
+        {"markdown": "[@two]", "expected": "(Kovacs and Nolan, 2011)"},
+        {"markdown": "@two", "expected": "Kovacs and Nolan (2011)"},
+        {"markdown": "[@three]", "expected": "(Patel, Okafor and Lindholm, 2019)"},
+        {"markdown": "@three", "expected": "Patel, Okafor and Lindholm (2019)"},
+        {"markdown": "[@four]", "expected": "(Morales et al., 2019)"},
+        {"markdown": "@four", "expected": "Morales et al. (2019)"}
+      ],
+      "expected_bibliography": [
+        "Bramwell, C. (2022). <em>Corporate accountability in practice</em>. London: Northbridge Press.",
+        "Kovacs, E. and Nolan, D. (2011). <em>Industrial resource management</em>. Bristol: Avon Academic.",
+        "Morales, E., et al. (2019). ‘Regional climate resilience metrics’, <em>Applied Environmental Studies</em>, 10(2), pp. 10–20.",
+        "Patel, P., Okafor, C. and Lindholm, S. (2019). <em>Urban policy and wellbeing</em>. Leeds: Pennine Press."
+      ]
+    },
+    {
+      "id": "locators_and_chronological_multicite_sort",
+      "spec_ref": "global-citations, locators, en-dash-ranges, chronological-sort",
+      "items": [
+        {
+          "id": "multi_2016",
+          "type": "book",
+          "author": [{"family": "Halvorsen", "given": "Erik"}],
+          "issued": {"date-parts": [[2016]]},
+          "title": "International trade strategy",
+          "publisher-place": "Edinburgh",
+          "publisher": "Caledon Press"
+        },
+        {
+          "id": "multi_2014",
+          "type": "book",
+          "author": [{"family": "Devereux", "given": "Fiona"}],
+          "issued": {"date-parts": [[2014]]},
+          "title": "Services operations handbook",
+          "publisher-place": "London",
+          "publisher": "Thames Academic"
+        },
+        {
+          "id": "locator_2007",
+          "type": "book",
+          "author": [{"family": "Barton", "given": "Colin"}],
+          "issued": {"date-parts": [[2007]]},
+          "title": "Digital commerce systems",
+          "publisher-place": "York",
+          "publisher": "Ouse Publishing"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@locator_2007, p. 79]", "expected": "(Barton, 2007, p. 79)"},
+        {"markdown": "[@locator_2007, pp. 79-80]", "expected": "(Barton, 2007, pp. 79–80)"},
+        {"markdown": "@locator_2007 [p. 12]", "expected": "Barton (2007, p. 12)"},
+        {"markdown": "[@multi_2016; @multi_2014]", "expected": "(Devereux, 2014; Halvorsen, 2016)"}
+      ],
+      "expected_bibliography": [
+        "Barton, C. (2007). <em>Digital commerce systems</em>. York: Ouse Publishing.",
+        "Devereux, F. (2014). <em>Services operations handbook</em>. London: Thames Academic.",
+        "Halvorsen, E. (2016). <em>International trade strategy</em>. Edinburgh: Caledon Press."
+      ]
+    },
+    {
+      "id": "disambiguation_same_year_and_same_surname",
+      "spec_ref": "global-citations, disambiguation, first-citation-suffix-order",
+      "items": [
+        {
+          "id": "b2",
+          "type": "book",
+          "author": [{"family": "Aldridge", "given": "Thomas Henry"}],
+          "issued": {"date-parts": [[2008]]},
+          "title": "Ethics in corporate reporting",
+          "publisher-place": "London",
+          "publisher": "Mercia Books"
+        },
+        {
+          "id": "b1",
+          "type": "book",
+          "author": [{"family": "Aldridge", "given": "Thomas Henry"}],
+          "issued": {"date-parts": [[2008]]},
+          "title": "Cases in financial oversight",
+          "publisher-place": "Bristol",
+          "publisher": "Avon Academic"
+        },
+        {
+          "id": "jsmith",
+          "type": "book",
+          "author": [{"family": "Mercer", "given": "Alice"}],
+          "issued": {"date-parts": [[2016]]},
+          "title": "Accounting fundamentals",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "ssmith",
+          "type": "book",
+          "author": [{"family": "Mercer", "given": "Simon"}],
+          "issued": {"date-parts": [[2016]]},
+          "title": "Corporate governance",
+          "publisher-place": "Oxford",
+          "publisher": "Cherwell Press"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@b1; @b2]", "expected": "(Aldridge, 2008a, 2008b)"},
+        {"markdown": "[@jsmith; @ssmith]", "expected": "(A. Mercer, 2016; S. Mercer, 2016)"}
+      ],
+      "expected_bibliography": [
+        "Aldridge, T. H. (2008a). <em>Cases in financial oversight</em>. Bristol: Avon Academic.",
+        "Aldridge, T. H. (2008b). <em>Ethics in corporate reporting</em>. London: Mercia Books.",
+        "Mercer, A. (2016). <em>Accounting fundamentals</em>. London: Northbridge Press.",
+        "Mercer, S. (2016). <em>Corporate governance</em>. Oxford: Cherwell Press."
+      ]
+    },
+    {
+      "id": "missing_author_missing_date_and_corporate_author",
+      "spec_ref": "global-citations, missing-author, missing-date, corporate-author",
+      "items": [
+        {
+          "id": "noauth_dict",
+          "type": "book",
+          "title": "Northbridge dictionary of finance",
+          "edition": "3",
+          "issued": {"date-parts": [[1968]]},
+          "publisher-place": "York",
+          "publisher": "Lexicon Press"
+        },
+        {
+          "id": "nodate_book",
+          "type": "book",
+          "author": [{"family": "Kerr", "given": "Alistair"}],
+          "edition": "5",
+          "title": "Principles of civic ledger design",
+          "publisher-place": "Leeds",
+          "publisher": "Pennine Press"
+        },
+        {
+          "id": "corp_web",
+          "type": "webpage",
+          "author": [{"literal": "NBS"}],
+          "issued": {"date-parts": [[2018]]},
+          "title": "Quarterly economic bulletin",
+          "URL": "https://example.org/news",
+          "accessed": {"date-parts": [[2023, 9, 7]]}
+        }
+      ],
+      "citations": [
+        {"markdown": "[@noauth_dict]", "expected": "(<em>Northbridge dictionary of finance</em>, 1968)"},
+        {"markdown": "[@nodate_book]", "expected": "(Kerr, no date)"},
+        {"markdown": "[@corp_web]", "expected": "(NBS, 2018)"}
+      ],
+      "expected_bibliography": [
+        "Kerr, A. (no date). <em>Principles of civic ledger design</em>. 5th edn. Leeds: Pennine Press.",
+        "NBS (2018). <em>Quarterly economic bulletin</em>. Available at: https://example.org/news (Accessed: 7 September 2023).",
+        "<em>Northbridge dictionary of finance</em>. 3rd edn. (1968). York: Lexicon Press."
+      ]
+    }
+  ]
+}

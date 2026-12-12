@@ -1,0 +1,246 @@
+{
+  "suite": "03-books-and-chapters",
+  "description": "Books, translations, author+editor, reprints, edited books, e-books/platforms, chapters, wikis & encyclopedias, classical works.",
+  "cases": [
+    {
+      "id": "books_series_editions_translations_editor_reprint",
+      "spec_ref": "book, translation, author-editor, edition-edn, reprint",
+      "items": [
+        {
+          "id": "book_series_2016",
+          "type": "book",
+          "author": [
+            {"family": "Farrell", "given": "Amos P."},
+            {"family": "Rahman", "given": "Tariq"}
+          ],
+          "issued": {"date-parts": [[2016]]},
+          "title": "Infrastructure programme governance",
+          "collection-title": "Global project series",
+          "publisher-place": "Oxford",
+          "publisher": "Cherwell Press"
+        },
+        {
+          "id": "book_edn_2024",
+          "type": "book",
+          "author": [{"family": "Barton", "given": "Stella"}],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Applied quantitative methods",
+          "edition": "6",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "book_revedn_2025",
+          "type": "book",
+          "author": [
+            {"family": "Bergman", "given": "Lars"},
+            {"family": "Nieminen", "given": "Aino"},
+            {"family": "Peeters", "given": "Jelle"}
+          ],
+          "issued": {"date-parts": [[2025]]},
+          "title": "Cross-disciplinary research design",
+          "edition": "2nd rev",
+          "publisher-place": "London",
+          "publisher": "Thames Academic"
+        },
+        {
+          "id": "book_trans_2013",
+          "type": "book",
+          "author": [{"family": "Castellano", "given": "Miguel"}],
+          "issued": {"date-parts": [[2013]]},
+          "title": "The northern road",
+          "translator": [
+            {"family": "Hayward", "given": "George"},
+            {"family": "Hayward", "given": "Richard"}
+          ],
+          "publisher-place": "London",
+          "publisher": "Mercia Books"
+        },
+        {
+          "id": "book_auth_ed_2019",
+          "type": "book",
+          "author": [
+            {"family": "Corbett", "given": "Arthur S."},
+            {"family": "Marsh", "given": "Philip"}
+          ],
+          "editor": [
+            {"family": "Bennett", "given": "Roger"},
+            {"family": "Acosta", "given": "Elena Z."}
+          ],
+          "issued": {"date-parts": [[2019]]},
+          "title": "Letters from the exchange: annotated commentary on market crises",
+          "publisher-place": "London",
+          "publisher": "Albion Press"
+        },
+        {
+          "id": "book_reprint_2016",
+          "type": "book",
+          "author": [{"family": "Osei", "given": "Daniel"}],
+          "original-date": {"date-parts": [[2016]]},
+          "issued": {"date-parts": [[2021]]},
+          "title": "Maritime trade and provincial ports: a long view",
+          "publisher-place": "London",
+          "publisher": "Harbour Press"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@book_series_2016]", "expected": "(Farrell and Rahman, 2016)"},
+        {"markdown": "[@book_edn_2024]", "expected": "(Barton, 2024)"},
+        {"markdown": "[@book_revedn_2025]", "expected": "(Bergman, Nieminen and Peeters, 2025)"},
+        {"markdown": "@book_trans_2013", "expected": "Castellano (2013)"},
+        {"markdown": "[@book_auth_ed_2019]", "expected": "(Corbett and Marsh, 2019)"},
+        {"markdown": "[@book_reprint_2016, p. 529]", "expected": "(Osei, 2016, p. 529)"}
+      ],
+      "expected_bibliography": [
+        "Barton, S. (2024). <em>Applied quantitative methods</em>. 6th edn. London: Northbridge Press.",
+        "Bergman, L., Nieminen, A. and Peeters, J. (2025). <em>Cross-disciplinary research design</em>. 2nd rev edn. London: Thames Academic.",
+        "Castellano, M. (2013). <em>The northern road</em>. Translated by Hayward, G. and Hayward, R. London: Mercia Books.",
+        "Corbett, A. S. and Marsh, P. (2019). <em>Letters from the exchange: annotated commentary on market crises</em>. Edited by Bennett, R. and Acosta, E. Z. London: Albion Press.",
+        "Farrell, A. P. and Rahman, T. (2016). <em>Infrastructure programme governance</em>. <em>Global project series</em>. Oxford: Cherwell Press.",
+        "Osei, D. (2016). <em>Maritime trade and provincial ports: a long view</em>. Reprint, London: Harbour Press, 2021."
+      ]
+    },
+    {
+      "id": "edited_books_ebooks_and_kindle",
+      "spec_ref": "edited-book, ebook, platform-archive",
+      "items": [
+        {
+          "id": "edbook_single_2015",
+          "type": "book",
+          "editor": [{"family": "Whitmore", "given": "Catherine"}],
+          "issued": {"date-parts": [[2015]]},
+          "title": "The companion to twentieth-century economic thought",
+          "publisher-place": "Oxford",
+          "publisher": "Cherwell Press"
+        },
+        {
+          "id": "edbook_multi_2023",
+          "type": "book",
+          "editor": [
+            {"family": "Callahan", "given": "Eric"},
+            {"family": "O’Malley", "given": "Siobhan"}
+          ],
+          "issued": {"date-parts": [[2023]]},
+          "title": "Higher education governance in uncertain times",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "ebook_platform_2020",
+          "type": "book",
+          "author": [
+            {"family": "Harlow-Grant", "given": "Jennifer"},
+            {"family": "Randall", "given": "Peter"},
+            {"family": "Shaw", "given": "Stephen"}
+          ],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Sustainable supply chains in manufacturing",
+          "publisher-place": "London",
+          "publisher": "Mercia Books",
+          "archive": "AcademicLibrary",
+          "URL": "https://example.org/ebooks/5394335",
+          "accessed": {"date-parts": [[2024, 6, 3]]}
+        },
+        {
+          "id": "ebook_reader_2021",
+          "type": "book",
+          "author": [{"family": "Okereke", "given": "Samuel"}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "Essays on industrial reform: anniversary edition",
+          "archive": "E-Reader",
+          "URL": "https://example.org/store"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@edbook_single_2015]", "expected": "(Whitmore, 2015)"},
+        {"markdown": "[@edbook_multi_2023]", "expected": "(Callahan and O’Malley, 2023)"},
+        {"markdown": "[@ebook_platform_2020]", "expected": "(Harlow-Grant, Randall and Shaw, 2020)"},
+        {"markdown": "@ebook_reader_2021", "expected": "Okereke (2021)"}
+      ],
+      "expected_bibliography": [
+        "Callahan, E. and O’Malley, S. (eds.) (2023). <em>Higher education governance in uncertain times</em>. London: Northbridge Press.",
+        "Harlow-Grant, J., Randall, P. and Shaw, S. (2020). <em>Sustainable supply chains in manufacturing</em>. London: Mercia Books. <em>AcademicLibrary</em>. Available at: https://example.org/ebooks/5394335 (Accessed: 3 June 2024).",
+        "Okereke, S. (2021). <em>Essays on industrial reform: anniversary edition</em>. <em>E-Reader</em>. Available at: https://example.org/store.",
+        "Whitmore, C. (ed.) (2015). <em>The companion to twentieth-century economic thought</em>. Oxford: Cherwell Press."
+      ]
+    },
+    {
+      "id": "chapters_wikipedia_encyclopedia_and_classic",
+      "spec_ref": "chapter, wiki, encyclopedia, classic, doi-first",
+      "items": [
+        {
+          "id": "chapter_print_2016",
+          "type": "chapter",
+          "author": [{"family": "Wainwright", "given": "Gina"}],
+          "issued": {"date-parts": [[2016]]},
+          "title": "Monetary transmission channels",
+          "editor": [
+            {"family": "Caldwell", "given": "Nora"},
+            {"family": "Vance", "given": "Peter"}
+          ],
+          "container-title": "Essays in modern finance: an introductory companion",
+          "publisher-place": "Edinburgh",
+          "publisher": "Caledon Press",
+          "page": "150-165"
+        },
+        {
+          "id": "chapter_doi_2020",
+          "type": "chapter",
+          "author": [{"family": "Farooq", "given": "Nadia"}],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Qualitative methods in institutional auditing",
+          "editor": [
+            {"family": "Warden", "given": "Michael R. M."},
+            {"family": "Delgado", "given": "Sara"}
+          ],
+          "container-title": "Handbook of empirical research design",
+          "edition": "2",
+          "publisher-place": "Cheltenham",
+          "publisher": "Severn Academic",
+          "page": "360-372",
+          "DOI": "10.5555/ch.2020.040"
+        },
+        {
+          "id": "wiki_entry_2019",
+          "type": "entry-encyclopedia",
+          "title": "Municipal auditing",
+          "issued": {"date-parts": [[2019]]},
+          "container-title": "OpenWiki",
+          "URL": "https://example.org/wiki/municipal-auditing",
+          "accessed": {"date-parts": [[2020, 11, 1]]}
+        },
+        {
+          "id": "encyc_auth_2020",
+          "type": "entry-encyclopedia",
+          "author": [{"family": "Doe", "given": "Jane"}],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Corporate finance",
+          "container-title": "Encyclopedia of Modern Finance",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "classic_charter",
+          "type": "classic",
+          "container-title": "Civic Charter",
+          "number": "ch. 39",
+          "title": "Clause 39"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@chapter_print_2016]", "expected": "(Wainwright, 2016)"},
+        {"markdown": "[@chapter_doi_2020]", "expected": "(Farooq, 2020)"},
+        {"markdown": "[@wiki_entry_2019]", "expected": "(‘Municipal auditing’, 2019)"},
+        {"markdown": "[@encyc_auth_2020]", "expected": "(Doe, 2020)"},
+        {"markdown": "[@classic_charter]", "expected": "(<em>Civic Charter</em>)"}
+      ],
+      "expected_bibliography": [
+        "<em>Civic Charter</em>. ch. 39, Clause 39.",
+        "Doe, J. (2020). ‘Corporate finance’, in <em>Encyclopedia of Modern Finance</em>. London: Northbridge Press.",
+        "Farooq, N. (2020). ‘Qualitative methods in institutional auditing’, in Warden, M. R. M. and Delgado, S. (eds.) <em>Handbook of empirical research design</em>. 2nd edn. Cheltenham: Severn Academic, pp. 360–372. https://doi.org/10.5555/ch.2020.040.",
+        "‘Municipal auditing’, (2019). <em>OpenWiki</em>. Available at: https://example.org/wiki/municipal-auditing (Accessed: 1 November 2020).",
+        "Wainwright, G. (2016). ‘Monetary transmission channels’, in Caldwell, N. and Vance, P. (eds.) <em>Essays in modern finance: an introductory companion</em>. Edinburgh: Caledon Press, pp. 150–165."
+      ]
+    }
+  ]
+}

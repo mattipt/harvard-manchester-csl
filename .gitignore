@@ -1,0 +1,24 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python & Tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+coverage/
+.test-output/
+tmp/
+*.log
+
+# Node (optional citeproc-js parity tooling)
+node_modules/
+
+# Environment
+.env
+.env.*

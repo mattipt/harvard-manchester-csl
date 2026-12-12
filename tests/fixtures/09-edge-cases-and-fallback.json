@@ -1,0 +1,98 @@
+{
+  "suite": "09-edge-cases-and-fallback",
+  "description": "Generic fallback, bibliography sort order, non-elided page ranges, Roman numeral pages, [no pagination], corporate author punctuation.",
+  "cases": [
+    {
+      "id": "generic_fallback_and_doi_url",
+      "spec_ref": "fallback, doi-first, edn-abbreviation",
+      "items": [
+        {
+          "id": "doc_doi",
+          "type": "document",
+          "author": [{"family": "Doe", "given": "John"}],
+          "issued": {"date-parts": [[2025]]},
+          "title": "Technical reference manual",
+          "edition": "2",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press",
+          "DOI": "10.5555/manual.2025"
+        },
+        {
+          "id": "doc_url",
+          "type": "document",
+          "author": [{"literal": "Accounting Standards Panel"}],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Corporate reporting framework",
+          "publisher-place": "London",
+          "publisher": "ASP",
+          "URL": "https://example.org/code",
+          "accessed": {"date-parts": [[2026, 2, 3]]}
+        }
+      ],
+      "citations": [
+        {"markdown": "[@doc_doi]", "expected": "(Doe, 2025)"},
+        {"markdown": "[@doc_url]", "expected": "(Accounting Standards Panel, 2024)"}
+      ],
+      "expected_bibliography": [
+        "Accounting Standards Panel (2024). <em>Corporate reporting framework</em>. London: ASP. Available at: https://example.org/code (Accessed: 3 February 2026).",
+        "Doe, J. (2025). <em>Technical reference manual</em>. 2nd edn. London: Northbridge Press. https://doi.org/10.5555/manual.2025."
+      ]
+    },
+    {
+      "id": "non_elided_ranges_roman_pages_no_pagination_and_bib_sort",
+      "spec_ref": "edge-cases, non-elided-ranges, roman-pages, no-pagination, bib-sort",
+      "items": [
+        {
+          "id": "journal_longrange_2024",
+          "type": "article-journal",
+          "author": [
+            {"family": "Chen", "given": "Wei"},
+            {"family": "B", "given": "Anne"},
+            {"family": "C", "given": "Chris"},
+            {"family": "D", "given": "Dan"}
+          ],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Multi-target localization benchmarks",
+          "container-title": "Journal of Wireless Systems",
+          "volume": "23",
+          "issue": "11",
+          "page": "16527-16543",
+          "DOI": "10.5555/signal.2024.344"
+        },
+        {
+          "id": "roman_chap",
+          "type": "chapter",
+          "author": [{"family": "Jones", "given": "Alice"}],
+          "issued": {"date-parts": [[2018]]},
+          "title": "Preface",
+          "editor": [{"family": "Brown", "given": "Robert"}],
+          "container-title": "Collected essays",
+          "publisher-place": "London",
+          "publisher": "Thames Academic",
+          "page": "i-iv"
+        },
+        {
+          "id": "nopag_art",
+          "type": "article-journal",
+          "author": [{"family": "Jones", "given": "Alice"}],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Estuary restoration analysis",
+          "container-title": "Ecological Systems Review",
+          "volume": "30",
+          "issue": "10",
+          "page": "[no pagination]"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@journal_longrange_2024]", "expected": "(Chen et al., 2024)"},
+        {"markdown": "[@roman_chap]", "expected": "(Jones, 2018)"},
+        {"markdown": "[@nopag_art]", "expected": "(Jones, 2024)"}
+      ],
+      "expected_bibliography": [
+        "Chen, W., et al. (2024). ‘Multi-target localization benchmarks’, <em>Journal of Wireless Systems</em>, 23(11), pp. 16527–16543. https://doi.org/10.5555/signal.2024.344.",
+        "Jones, A. (2018). ‘Preface’, in Brown, R. (ed.) <em>Collected essays</em>. London: Thames Academic, i–iv.",
+        "Jones, A. (2024). ‘Estuary restoration analysis’, <em>Ecological Systems Review</em>, 30(10), [no pagination]."
+      ]
+    }
+  ]
+}

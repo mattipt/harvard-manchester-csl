@@ -1,0 +1,188 @@
+{
+  "suite": "04-reports-and-working-papers",
+  "description": "Reports, annual reports, technical reports, government publications, finance working papers, conference proceedings, theses, grants, standards, patents.",
+  "cases": [
+    {
+      "id": "reports_govdocs_and_working_papers",
+      "spec_ref": "report, working-paper, type-number-placement, doi-first",
+      "items": [
+        {
+          "id": "corp_report_2023",
+          "type": "report",
+          "author": [{"literal": "Nordic Energy Group"}],
+          "issued": {"date-parts": [[2023]]},
+          "title": "Annual sustainability disclosures",
+          "URL": "https://example.org/reports/sustainability-2023.pdf",
+          "accessed": {"date-parts": [[2023, 10, 13]]}
+        },
+        {
+          "id": "gov_whitepaper_2021",
+          "type": "report",
+          "author": [{"literal": "Department for Regional Planning"}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "Regional infrastructure resilience: five-year outlook",
+          "genre": "White Paper",
+          "number": "WP 7656",
+          "publisher-place": "Surrey, UK",
+          "publisher": "Office for Regional Planning",
+          "URL": "https://example.org/gov/wp-7656",
+          "accessed": {"date-parts": [[2023, 6, 12]]}
+        },
+        {
+          "id": "tech_report_2019",
+          "type": "report",
+          "author": [
+            {"family": "Sorensen", "given": "Richard A."},
+            {"family": "Cheng", "given": "Mei-Ling"},
+            {"family": "Olsen", "given": "Hans-Peter"}
+          ],
+          "issued": {"date-parts": [[2019]]},
+          "title": "Mesoscale grid load simulation model version 4",
+          "number": "TR-293+STR",
+          "publisher-place": "Bristol",
+          "publisher": "Energy Systems Consortium",
+          "page": "66",
+          "DOI": "10.5555/tr.2019.293"
+        },
+        {
+          "id": "guideline_2022",
+          "type": "report",
+          "author": [{"literal": "National Clinical Guideline Panel"}],
+          "issued": {"date-parts": [[2022]]},
+          "title": "Preventive screening standards in primary care",
+          "number": "GL135",
+          "URL": "https://example.org/guidance/gl135",
+          "accessed": {"date-parts": [[2023, 5, 25]]}
+        },
+        {
+          "id": "wp_finance_2023",
+          "type": "report",
+          "author": [
+            {"family": "Hawthorne", "given": "Eugene F."},
+            {"family": "Sinclair", "given": "Kenneth R."}
+          ],
+          "issued": {"date-parts": [[2023]]},
+          "title": "Expected returns across market regimes",
+          "genre": "Working Paper",
+          "number": "Working Paper No. 31234",
+          "publisher-place": "Cambridge",
+          "publisher": "Institute for Financial Research",
+          "DOI": "10.5555/wp.2023.31234"
+        },
+        {
+          "id": "preprint_report_2020",
+          "type": "report",
+          "author": [
+            {"family": "Bramhall", "given": "Patrick"},
+            {"family": "B", "given": "Anne"},
+            {"family": "C", "given": "Dan"},
+            {"family": "D", "given": "Eve"}
+          ],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Network dynamics in clustered financial systems",
+          "status": "Preprint",
+          "publisher": "University of Northbridge",
+          "URL": "https://example.org/papers/2012.09457",
+          "accessed": {"date-parts": [[2023, 6, 13]]}
+        }
+      ],
+      "citations": [
+        {"markdown": "[@corp_report_2023]", "expected": "(Nordic Energy Group, 2023)"},
+        {"markdown": "[@gov_whitepaper_2021]", "expected": "(Department for Regional Planning, 2021)"},
+        {"markdown": "[@tech_report_2019, p. 13]", "expected": "(Sorensen, Cheng and Olsen, 2019, p. 13)"},
+        {"markdown": "[@guideline_2022]", "expected": "(National Clinical Guideline Panel, 2022)"},
+        {"markdown": "[@wp_finance_2023]", "expected": "(Hawthorne and Sinclair, 2023)"},
+        {"markdown": "[@preprint_report_2020]", "expected": "(Bramhall et al., 2020)"}
+      ],
+      "expected_bibliography": [
+        "Bramhall, P., et al. (2020). <em>Network dynamics in clustered financial systems</em>. Preprint. University of Northbridge. Unpublished. Available at: https://example.org/papers/2012.09457 (Accessed: 13 June 2023).",
+        "Department for Regional Planning (2021). <em>Regional infrastructure resilience: five-year outlook</em> [White Paper] (WP 7656). Surrey, UK: Office for Regional Planning. Available at: https://example.org/gov/wp-7656 (Accessed: 12 June 2023).",
+        "Hawthorne, E. F. and Sinclair, K. R. (2023). <em>Expected returns across market regimes</em> [Working Paper] (Working Paper No. 31234). Cambridge: Institute for Financial Research. https://doi.org/10.5555/wp.2023.31234.",
+        "National Clinical Guideline Panel (2022). <em>Preventive screening standards in primary care</em> (GL135). Available at: https://example.org/guidance/gl135 (Accessed: 25 May 2023).",
+        "Nordic Energy Group (2023). <em>Annual sustainability disclosures</em>. Available at: https://example.org/reports/sustainability-2023.pdf (Accessed: 13 October 2023).",
+        "Sorensen, R. A., Cheng, M.-L. and Olsen, H.-P. (2019). <em>Mesoscale grid load simulation model version 4</em> (TR-293+STR). Bristol: Energy Systems Consortium, p. 66. https://doi.org/10.5555/tr.2019.293."
+      ]
+    },
+    {
+      "id": "conference_thesis_grant_standard_patent",
+      "spec_ref": "conference, thesis, grant, standard, patent, en-dash-ranges",
+      "items": [
+        {
+          "id": "conf_paper_2021",
+          "type": "paper-conference",
+          "author": [{"family": "Lindqvist", "given": "Erik A."}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "Supply chain network embeddedness",
+          "container-title": "Proceedings of the 19th European Operations Symposium",
+          "event-place": "University of Basel, Switzerland",
+          "event-date": {"date-parts": [[2021, 9, 4], [2021, 9, 6]]},
+          "publisher-place": "Basel",
+          "publisher": "Symposium Press",
+          "page": "237-253"
+        },
+        {
+          "id": "thesis_phd_2020",
+          "type": "thesis",
+          "author": [{"family": "Gallagher", "given": "Nora"}],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Governance dynamics in regulated utility markets",
+          "genre": "Unpublished doctoral thesis",
+          "publisher": "St Jude College",
+          "publisher-place": "Bristol",
+          "URL": "https://example.org/theses/301554606",
+          "accessed": {"date-parts": [[2023, 7, 10]]}
+        },
+        {
+          "id": "grant_proposal_2021",
+          "type": "report",
+          "author": [{"family": "Winters", "given": "Jane"}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "Collaborative industrial innovation partnership: round 1 - biosciences",
+          "genre": "Grant",
+          "publisher": "National Research Fund",
+          "dimensions": "24 Months",
+          "page": "1-32",
+          "URL": "https://example.org/grants/10003582",
+          "accessed": {"date-parts": [[2024, 9, 2]]}
+        },
+        {
+          "id": "iso_standard_2018",
+          "type": "standard",
+          "author": [{"literal": "National Standards Board"}],
+          "issued": {"date-parts": [[2018]]},
+          "number": "NS ISO 14886:2018",
+          "title": "Marine engineering. Offshore vessel structural fire safety",
+          "publisher-place": "London",
+          "publisher": "National Standards Board",
+          "genre": "Marine vessels",
+          "URL": "https://example.org/standards/55260",
+          "accessed": {"date-parts": [[2023, 6, 12]]}
+        },
+        {
+          "id": "patent_2017",
+          "type": "patent",
+          "author": [{"family": "Kemp", "given": "Lyman H."}],
+          "issued": {"date-parts": [[2017]]},
+          "title": "Catalytic conversion of bio-polymers",
+          "number": "GB4838944",
+          "URL": "https://example.org/patents/4838944",
+          "accessed": {"date-parts": [[2023, 6, 12]]}
+        }
+      ],
+      "citations": [
+        {"markdown": "[@conf_paper_2021]", "expected": "(Lindqvist, 2021)"},
+        {"markdown": "[@thesis_phd_2020]", "expected": "(Gallagher, 2020)"},
+        {"markdown": "[@grant_proposal_2021]", "expected": "(Winters, 2021)"},
+        {"markdown": "[@iso_standard_2018]", "expected": "(National Standards Board, 2018)"},
+        {"markdown": "@patent_2017", "expected": "Kemp (2017)"}
+      ],
+      "expected_bibliography": [
+        "Gallagher, N. (2020). <em>Governance dynamics in regulated utility markets</em>. Unpublished doctoral thesis, St Jude College, Bristol. Available at: https://example.org/theses/301554606 (Accessed: 10 July 2023).",
+        "Kemp, L. H. (2017). <em>Catalytic conversion of bio-polymers</em>. Patent no. GB4838944. Available at: https://example.org/patents/4838944 (Accessed: 12 June 2023).",
+        "Lindqvist, E. A. (2021). ‘Supply chain network embeddedness’, <em>Proceedings of the 19th European Operations Symposium</em>, University of Basel, Switzerland, 4–6 September 2021. Basel: Symposium Press, pp. 237–253.",
+        "National Standards Board (2018). <em>NS ISO 14886:2018 Marine engineering. Offshore vessel structural fire safety</em>. London: National Standards Board [Marine vessels]. Available at: https://example.org/standards/55260 (Accessed: 12 June 2023).",
+        "Winters, J. (2021). <em>Collaborative industrial innovation partnership: round 1 - biosciences</em>, National Research Fund. 24 Months, pp. 1–32. Available at: https://example.org/grants/10003582 (Accessed: 2 September 2024)."
+      ]
+    }
+  ]
+}

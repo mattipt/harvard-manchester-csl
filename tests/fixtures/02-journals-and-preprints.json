@@ -1,0 +1,180 @@
+{
+  "suite": "02-journals-and-preprints",
+  "description": "Journal articles, DOI vs URL precedence, dual-variable e-locators, online preprints, magazine articles, systematic reviews.",
+  "cases": [
+    {
+      "id": "journal_with_doi_and_pages",
+      "spec_ref": "journal, spaced-initials, compact-volume-issue, curly-quotes, doi-first, en-dash-ranges",
+      "items": [
+        {
+          "id": "journal_doi_2018",
+          "type": "article-journal",
+          "author": [
+            {"family": "Hargrave", "given": "Daniel J."},
+            {"family": "Lowe", "given": "Miriam E."}
+          ],
+          "issued": {"date-parts": [[2018]]},
+          "title": "A manager’s framework for uncertainty",
+          "container-title": "Journal of Applied Management",
+          "volume": "85",
+          "issue": "11",
+          "page": "68-76",
+          "DOI": "10.5555/jmgt.2018.8511"
+        }
+      ],
+      "citations": [{"markdown": "[@journal_doi_2018]", "expected": "(Hargrave and Lowe, 2018)"}],
+      "expected_bibliography": [
+        "Hargrave, D. J. and Lowe, M. E. (2018). ‘A manager’s framework for uncertainty’, <em>Journal of Applied Management</em>, 85(11), pp. 68–76. https://doi.org/10.5555/jmgt.2018.8511."
+      ]
+    },
+    {
+      "id": "journal_4plus_et_al_and_url_fallback",
+      "spec_ref": "journal, et-al-comma, unpadded-access-date, doi-fallback",
+      "items": [
+        {
+          "id": "journal_url_2020",
+          "type": "article-journal",
+          "author": [
+            {"family": "Sato", "given": "Kenji"},
+            {"family": "Tanaka", "given": "Yumi"},
+            {"family": "Kobayashi", "given": "Ryo"},
+            {"family": "Ito", "given": "Hana"}
+          ],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Estuary sediment tracers: application of spectroscopic markers for catchment analysis",
+          "container-title": "Environmental Monitoring & Analysis",
+          "volume": "34",
+          "issue": "7",
+          "page": "1189-1196",
+          "URL": "https://example.org/articles/sato-2020",
+          "accessed": {"date-parts": [[2024, 3, 21]]}
+        }
+      ],
+      "citations": [{"markdown": "[@journal_url_2020]", "expected": "(Sato et al., 2020)"}],
+      "expected_bibliography": [
+        "Sato, K., et al. (2020). ‘Estuary sediment tracers: application of spectroscopic markers for catchment analysis’, <em>Environmental Monitoring & Analysis</em>, 34(7), pp. 1189–1196. Available at: https://example.org/articles/sato-2020 (Accessed: 21 March 2024)."
+      ]
+    },
+    {
+      "id": "journal_elocator_dual_variable_page_vs_number",
+      "spec_ref": "journal, dual-variable-elocators, conditional-punctuation",
+      "items": [
+        {
+          "id": "journal_eloc_page",
+          "type": "article-journal",
+          "author": [
+            {"family": "Nolan", "given": "Graham L."},
+            {"family": "Vance", "given": "Corey"},
+            {"family": "Baxter", "given": "Patrick"},
+            {"family": "Reid", "given": "Louis"}
+          ],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Explainable forecasting pipelines for grid load management",
+          "container-title": "Computational Systems Letters",
+          "volume": "3",
+          "issue": "1",
+          "page": "e230018",
+          "DOI": "10.5555/csl.2024.e230018"
+        },
+        {
+          "id": "journal_eloc_num",
+          "type": "article-journal",
+          "author": [{"family": "Mercer", "given": "Alice"}],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Corporate cash holdings under uncertainty",
+          "container-title": "Review of Empirical Finance",
+          "volume": "154",
+          "number": "103824",
+          "DOI": "10.5555/ref.2024.103824"
+        },
+        {
+          "id": "journal_print_only",
+          "type": "article-journal",
+          "author": [
+            {"family": "Bauer", "given": "Melanie C."},
+            {"family": "Walsh", "given": "Thomas"}
+          ],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Microbial resilience in coastal aquifers",
+          "container-title": "Hydrology Quarterly",
+          "volume": "170",
+          "page": "10"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@journal_eloc_page]", "expected": "(Nolan et al., 2024)"},
+        {"markdown": "[@journal_eloc_num]", "expected": "(Mercer, 2024)"},
+        {"markdown": "[@journal_print_only]", "expected": "(Bauer and Walsh, 2020)"}
+      ],
+      "expected_bibliography": [
+        "Bauer, M. C. and Walsh, T. (2020). ‘Microbial resilience in coastal aquifers’, <em>Hydrology Quarterly</em>, 170, p. 10.",
+        "Mercer, A. (2024). ‘Corporate cash holdings under uncertainty’, <em>Review of Empirical Finance</em>, 154, 103824. https://doi.org/10.5555/ref.2024.103824.",
+        "Nolan, G. L., et al. (2024). ‘Explainable forecasting pipelines for grid load management’, <em>Computational Systems Letters</em>, 3(1), p. e230018. https://doi.org/10.5555/csl.2024.e230018."
+      ]
+    },
+    {
+      "id": "preprint_magazine_and_systematic_review",
+      "spec_ref": "preprint, magazine, systematic-review, roman-archive",
+      "items": [
+        {
+          "id": "preprint_2024",
+          "type": "article",
+          "author": [
+            {"family": "Ainsworth", "given": "Julian"},
+            {"family": "B", "given": "Chris"},
+            {"family": "C", "given": "Dan"},
+            {"family": "D", "given": "Eve"}
+          ],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Protocol for comparative trial of rehabilitation pathways",
+          "container-title": "Clinical Methods Open",
+          "volume": "5",
+          "issue": "1",
+          "page": "69-77",
+          "archive": "MedArchive",
+          "status": "Preprint",
+          "URL": "https://example.org/preprints/38269598",
+          "accessed": {"date-parts": [[2024, 1, 25]]}
+        },
+        {
+          "id": "mag_2025",
+          "type": "article-magazine",
+          "author": [{"family": "Taylor", "given": "Helen"}],
+          "issued": {"date-parts": [[2025, 5]]},
+          "title": "The future of European pensions",
+          "container-title": "The Weekly Ledger",
+          "issue": "9412",
+          "page": "44",
+          "DOI": "10.5555/wl.2025.9412"
+        },
+        {
+          "id": "sysrev_2023",
+          "type": "article-journal",
+          "author": [
+            {"family": "Okonkwo", "given": "Babatunde P."},
+            {"family": "B", "given": "Ali"},
+            {"family": "C", "given": "Sam"},
+            {"family": "D", "given": "Jo"}
+          ],
+          "issued": {"date-parts": [[2023]]},
+          "title": "Sanitation protocols in neonatal clinics",
+          "container-title": "Synthesis Archive of Systematic Reviews",
+          "genre": "Systematic Review",
+          "issue": "6",
+          "number": "SR013326",
+          "DOI": "10.5555/sr.2023.013326"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@preprint_2024]", "expected": "(Ainsworth et al., 2024)"},
+        {"markdown": "[@mag_2025]", "expected": "(Taylor, 2025)"},
+        {"markdown": "@sysrev_2023", "expected": "Okonkwo et al. (2023)"}
+      ],
+      "expected_bibliography": [
+        "Ainsworth, J., et al. (2024). ‘Protocol for comparative trial of rehabilitation pathways’, <em>Clinical Methods Open</em>, 5(1), pp. 69–77, MedArchive [Preprint]. Available at: https://example.org/preprints/38269598 (Accessed: 25 January 2024).",
+        "Okonkwo, B. P., et al. (2023). ‘Sanitation protocols in neonatal clinics’, <em>Synthesis Archive of Systematic Reviews</em> [Systematic Review]. (6), SR013326. https://doi.org/10.5555/sr.2023.013326.",
+        "Taylor, H. (2025). ‘The future of European pensions’, <em>The Weekly Ledger</em>, (no. 9412), p. 44. https://doi.org/10.5555/wl.2025.9412."
+      ]
+    }
+  ]
+}

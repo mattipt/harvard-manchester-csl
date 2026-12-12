@@ -1,0 +1,180 @@
+{
+  "suite": "08-teaching-archival-media",
+  "description": "Lecturer handouts/presentations/self-citation, archival manuscripts, personal communications, interviews, pamphlets/microform, audiobooks, film/broadcast, music, theatre programmes, graphics, and maps.",
+  "cases": [
+    {
+      "id": "handout_presentation_self_manuscript_comm_interview",
+      "spec_ref": "handout, manuscript, personal-comm, interview, doi-first",
+      "items": [
+        {
+          "id": "handout_2024",
+          "type": "speech",
+          "author": [{"family": "Vaughan", "given": "Clara"}],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Lectures on industrial automation",
+          "genre": "Lecturer handout",
+          "event-title": "FINC60101: Corporate Risk Modelling",
+          "publisher": "University of Northbridge",
+          "status": "Unpublished"
+        },
+        {
+          "id": "self_essay_2023",
+          "type": "manuscript",
+          "author": [{"family": "Whitaker", "given": "Owen"}],
+          "issued": {"date-parts": [[2023]]},
+          "title": "Evaluating capital adequacy models under stress",
+          "collection-title": "ECON61204: Applied Econometrics",
+          "publisher": "University of Northbridge",
+          "status": "Unpublished essay"
+        },
+        {
+          "id": "archival_ms_1240",
+          "type": "manuscript",
+          "author": [{"literal": "Scriptorium of Abbeyfield"}],
+          "issued": {"date-parts": [[1240], [1260]]},
+          "title": "Hymns of St Cuthbert",
+          "collection-title": "Abbeyfield Psalter",
+          "medium": "Manuscript",
+          "publisher": "University of Northbridge",
+          "archive": "Special Collections Library",
+          "call-number": "Latin MS 24",
+          "archive_location": "157r",
+          "URL": "https://example.org/manuscripts/latin-ms-24",
+          "accessed": {"date-parts": [[2024, 10, 24]]}
+        },
+        {
+          "id": "pcomm_2026",
+          "type": "personal_communication",
+          "author": [{"family": "Taylor", "given": "Alex M."}],
+          "issued": {"date-parts": [[2026, 12, 4]]},
+          "title": "Project milestone schedule",
+          "genre": "Email",
+          "recipient": [{"family": "Patel", "given": "Sam"}]
+        },
+        {
+          "id": "interview_2021",
+          "type": "interview",
+          "author": [{"family": "Langford", "given": "Arthur"}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "In conversation with... Arthur Langford",
+          "interviewer": [{"family": "Rowan", "given": "Claire"}],
+          "container-title": "The Sunday Observer",
+          "page": "73"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@handout_2024]", "expected": "(Vaughan, 2024)"},
+        {"markdown": "[@self_essay_2023]", "expected": "(Whitaker, 2023)"},
+        {"markdown": "[@archival_ms_1240]", "expected": "(Scriptorium of Abbeyfield, 1240–1260)"},
+        {"markdown": "[@pcomm_2026]", "expected": "(Taylor, 2026)"},
+        {"markdown": "@interview_2021", "expected": "Langford (2021)"}
+      ],
+      "expected_bibliography": [
+        "Langford, A. (2021). ‘In conversation with... Arthur Langford’. Interview with Langford, A. Interviewed by Rowan, C. for <em>The Sunday Observer</em>, p. 73.",
+        "Scriptorium of Abbeyfield (1240–1260). <em>Hymns of St Cuthbert</em>. Abbeyfield Psalter [Manuscript]. At: University of Northbridge, Special Collections Library. Latin MS 24. 157r. Available at: https://example.org/manuscripts/latin-ms-24 (Accessed: 24 October 2024).",
+        "Taylor, A. M. (2026). <em>Project milestone schedule</em>. Email to Patel, S., 4 December 2026.",
+        "Vaughan, C. (2024). ‘Lectures on industrial automation’, [Lecturer handout]. <em>FINC60101: Corporate Risk Modelling</em>. University of Northbridge. Unpublished.",
+        "Whitaker, O. (2023). ‘Evaluating capital adequacy models under stress’, <em>ECON61204: Applied Econometrics</em>. University of Northbridge. Unpublished essay."
+      ]
+    },
+    {
+      "id": "pamphlet_audiobook_film_music_theatre_figure_map",
+      "spec_ref": "pamphlet, audiobook, film, music, theatre, graphic, map, doi-first",
+      "items": [
+        {
+          "id": "pamphlet_1971",
+          "type": "pamphlet",
+          "author": [{"literal": "Northern Archive Press"}],
+          "issued": {"date-parts": [[1971]]},
+          "title": "Nineteenth-century trade pamphlets",
+          "medium": "Microfiche",
+          "publisher-place": "Boston",
+          "publisher": "Harbour Publishing"
+        },
+        {
+          "id": "audiobook_2025",
+          "type": "song",
+          "author": [{"family": "Fletcher", "given": "Alan"}],
+          "issued": {"date-parts": [[2025]]},
+          "title": "Notes from the coast",
+          "medium": "Audiobook",
+          "publisher": "Spoken Word Audio",
+          "URL": "https://example.org/audio/notes-from-the-coast",
+          "accessed": {"date-parts": [[2026, 3, 31]]}
+        },
+        {
+          "id": "film_2021",
+          "type": "motion_picture",
+          "director": [{"family": "Keller", "given": "Martin"}],
+          "issued": {"date-parts": [[2021]]},
+          "title": "Northern Skies",
+          "medium": "Stream",
+          "publisher-place": "United Kingdom",
+          "publisher": "StreamVault"
+        },
+        {
+          "id": "track_1988",
+          "type": "song",
+          "author": [{"literal": "The Harbour Lights"}],
+          "issued": {"date-parts": [[1988]]},
+          "title": "Beacon in the Fog",
+          "container-title": "Evening Tides",
+          "medium": "Record",
+          "publisher-place": "London",
+          "publisher": "Meridian Records"
+        },
+        {
+          "id": "theatre_2019",
+          "type": "document",
+          "author": [{"literal": "Riverside Playhouse"}],
+          "issued": {"date-parts": [[2019]]},
+          "title": "The Winter Harbour",
+          "event-date": {"date-parts": [[2019, 5, 12]]},
+          "genre": "Theatre Programme",
+          "publisher": "Riverside Playhouse",
+          "publisher-place": "Bristol"
+        },
+        {
+          "id": "graphic_2020",
+          "type": "graphic",
+          "author": [{"literal": "DesignArchive.org"}],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Civic emblem study",
+          "medium": "Illustration",
+          "URL": "https://example.org/graphics/civic-emblem",
+          "accessed": {"date-parts": [[2021, 6, 20]]}
+        },
+        {
+          "id": "map_gis_2022",
+          "type": "map",
+          "author": [{"literal": "National Land Survey"}],
+          "issued": {"date-parts": [[2022]]},
+          "title": "Map of deciduous woodland in Northridge",
+          "scale": "Scale 1cm = 1km",
+          "collection-title": "Woodland habitat dataset",
+          "medium": "GeoViewer Pro",
+          "publisher-place": "Bristol",
+          "publisher": "CartoSoft"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@pamphlet_1971]", "expected": "(Northern Archive Press, 1971)"},
+        {"markdown": "[@audiobook_2025]", "expected": "(Fletcher, 2025)"},
+        {"markdown": "[@film_2021]", "expected": "(Keller, 2021)"},
+        {"markdown": "[@track_1988]", "expected": "(The Harbour Lights, 1988)"},
+        {"markdown": "[@theatre_2019]", "expected": "(Riverside Playhouse, 2019)"},
+        {"markdown": "[@graphic_2020]", "expected": "(DesignArchive.org, 2020)"},
+        {"markdown": "[@map_gis_2022]", "expected": "(National Land Survey, 2022)"}
+      ],
+      "expected_bibliography": [
+        "DesignArchive.org (2020). <em>Civic emblem study</em> [Illustration]. Available at: https://example.org/graphics/civic-emblem (Accessed: 20 June 2021).",
+        "Fletcher, A. (2025). <em>Notes from the coast</em>. [Audiobook]. Spoken Word Audio. Available at: https://example.org/audio/notes-from-the-coast (Accessed: 31 March 2026).",
+        "National Land Survey (2022). <em>Map of deciduous woodland in Northridge</em>. Scale 1cm = 1km. <em>Woodland habitat dataset</em>. Using: GeoViewer Pro. Bristol: CartoSoft.",
+        "Northern Archive Press (1971). <em>Nineteenth-century trade pamphlets</em> [Microfiche]. Boston: Harbour Publishing.",
+        "<em>Northern Skies</em> (2021). Directed by Keller, M. [Stream]. United Kingdom: StreamVault.",
+        "Riverside Playhouse (2019). <em>The Winter Harbour</em>, 12 May 2019, [Theatre Programme]. Riverside Playhouse: Bristol.",
+        "The Harbour Lights (1988). ‘Beacon in the Fog’, <em>Evening Tides</em> [Record]. London: Meridian Records."
+      ]
+    }
+  ]
+}

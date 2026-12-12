@@ -1,0 +1,240 @@
+{
+  "suite": "10-disambiguation-and-fallbacks",
+  "description": "First-citation year-suffix ordering, particle sorting, approximate circa dates, expanded page ranges, anonymous newspaper & authorless fallbacks, composer fallback, archival place, and optional legislation title-short.",
+  "cases": [
+    {
+      "id": "first_citation_year_suffix_and_particles",
+      "spec_ref": "disambiguation, particles, first-citation-suffix-order",
+      "items": [
+        {
+          "id": "fc_zebra",
+          "type": "book",
+          "author": [{"family": "Alden", "given": "George"}],
+          "issued": {"date-parts": [[2012]]},
+          "title": "Zebra trade models",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "fc_alpha",
+          "type": "book",
+          "author": [{"family": "Alden", "given": "George"}],
+          "issued": {"date-parts": [[2012]]},
+          "title": "Alpha currency dynamics",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press"
+        },
+        {
+          "id": "vanberg2008",
+          "type": "book",
+          "author": [{"family": "Berg", "non-dropping-particle": "van", "given": "Teun A."}],
+          "issued": {"date-parts": [[2008]]},
+          "title": "Discourse and institutions",
+          "publisher-place": "Bristol",
+          "publisher": "Avon Academic"
+        },
+        {
+          "id": "sutton_ref1776",
+          "type": "book",
+          "author": [{"family": "Sutton", "given": "Arthur"}],
+          "issued": {"date-parts": [[1776]]},
+          "title": "Wealth of towns",
+          "publisher-place": "London",
+          "publisher": "Albion Press"
+        },
+        {
+          "id": "wren_ref2020",
+          "type": "book",
+          "author": [{"family": "Wren", "given": "Clara"}],
+          "issued": {"date-parts": [[2020]]},
+          "title": "Zebra finance",
+          "publisher-place": "London",
+          "publisher": "Mercia Books"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@fc_zebra]", "expected": "(Alden, 2012a)"},
+        {"markdown": "[@fc_alpha]", "expected": "(Alden, 2012b)"},
+        {"markdown": "[@fc_alpha; @fc_zebra]", "expected": "(Alden, 2012a, 2012b)"},
+        {"markdown": "[@vanberg2008; @sutton_ref1776; @wren_ref2020]", "expected": "(Sutton, 1776; van Berg, 2008; Wren, 2020)"}
+      ],
+      "expected_bibliography": [
+        "Alden, G. (2012a). <em>Zebra trade models</em>. London: Northbridge Press.",
+        "Alden, G. (2012b). <em>Alpha currency dynamics</em>. London: Northbridge Press.",
+        "Sutton, A. (1776). <em>Wealth of towns</em>. London: Albion Press.",
+        "van Berg, T. A. (2008). <em>Discourse and institutions</em>. Bristol: Avon Academic.",
+        "Wren, C. (2020). <em>Zebra finance</em>. London: Mercia Books."
+      ]
+    },
+    {
+      "id": "circa_dates_expanded_ranges_and_locators",
+      "spec_ref": "circa-dates, expanded-ranges, locators, en-dash-ranges",
+      "items": [
+        {
+          "id": "harlow_circa1648",
+          "type": "book",
+          "author": [{"family": "Harlow", "given": "Thomas"}],
+          "issued": {"date-parts": [[1648]], "circa": true},
+          "title": "Early monetary tract",
+          "publisher-place": "London",
+          "publisher": "Albion Press"
+        },
+        {
+          "id": "codex_circa1240",
+          "type": "manuscript",
+          "author": [{"literal": "Anon Scriptorium"}],
+          "issued": {"date-parts": [[1240], [1260]], "circa": true},
+          "title": "Codex fragment",
+          "archive": "Special Collections Library",
+          "archive-place": "Northbridge",
+          "publisher": "University of Northbridge"
+        },
+        {
+          "id": "lin_compact2024",
+          "type": "article-journal",
+          "author": [{"family": "Lin", "given": "Mei"}],
+          "issued": {"date-parts": [[2024]]},
+          "title": "Compact range test",
+          "container-title": "Journal of Signal Systems",
+          "volume": "12",
+          "issue": "3",
+          "page": "14820-35"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@harlow_circa1648]", "expected": "(Harlow, ca. 1648)"},
+        {"markdown": "[@codex_circa1240]", "expected": "(Anon Scriptorium, ca. 1240–1260)"},
+        {"markdown": "[@lin_compact2024]", "expected": "(Lin, 2024)"},
+        {"markdown": "[@harlow_circa1648, {no pagination}]", "expected": "(Harlow, ca. 1648, no pagination)"},
+        {"markdown": "[@harlow_circa1648, ch. 3]", "expected": "(Harlow, ca. 1648, ch. 3)"}
+      ],
+      "expected_bibliography": [
+        "Anon Scriptorium (ca. 1240–1260). <em>Codex fragment</em>. At: University of Northbridge, Special Collections Library, Northbridge.",
+        "Harlow, T. (ca. 1648). <em>Early monetary tract</em>. London: Albion Press.",
+        "Lin, M. (2024). ‘Compact range test’, <em>Journal of Signal Systems</em>, 12(3), pp. 14820–14835."
+      ]
+    },
+    {
+      "id": "anonymous_newspaper_no_author_fallbacks_and_composer",
+      "spec_ref": "anonymous-fallbacks, newspaper, chapter, composer",
+      "items": [
+        {
+          "id": "chronicle_anon2023",
+          "type": "article-newspaper",
+          "container-title": "The Daily Chronicle",
+          "issued": {"date-parts": [[2023, 1, 25]]},
+          "title": "Editorial on monetary policy",
+          "URL": "https://example.org/editorial",
+          "accessed": {"date-parts": [[2023, 9, 25]]}
+        },
+        {
+          "id": "news_anon_bare2024",
+          "type": "article-newspaper",
+          "issued": {"date-parts": [[2024, 5, 10]]},
+          "title": "Unsigned market notice"
+        },
+        {
+          "id": "chap_noauth2016",
+          "type": "chapter",
+          "editor": [
+            {"family": "Caldwell", "given": "Nora"},
+            {"family": "Vance", "given": "Peter"}
+          ],
+          "issued": {"date-parts": [[2016]]},
+          "title": "Introduction",
+          "container-title": "Essays in modern finance",
+          "publisher-place": "Edinburgh",
+          "publisher": "Caledon Press",
+          "page": "1-12"
+        },
+        {
+          "id": "conf_noauth2022",
+          "type": "paper-conference",
+          "editor": [{"family": "Brown", "given": "Robert"}],
+          "issued": {"date-parts": [[2022]]},
+          "title": "Opening address",
+          "container-title": "Proceedings of the FinTech Forum",
+          "publisher-place": "London",
+          "publisher": "Northbridge Press",
+          "page": "1-5"
+        },
+        {
+          "id": "journal_noauth2024",
+          "type": "article-journal",
+          "issued": {"date-parts": [[2024]]},
+          "title": "Unsigned editorial",
+          "container-title": "Journal of Empirical Studies",
+          "volume": "60",
+          "issue": "1",
+          "page": "1-2"
+        },
+        {
+          "id": "web_noauth2023",
+          "type": "webpage",
+          "issued": {"date-parts": [[2023]]},
+          "title": "Annual market overview",
+          "URL": "https://example.org/overview",
+          "accessed": {"date-parts": [[2024, 1, 5]]}
+        },
+        {
+          "id": "composer_1791",
+          "type": "song",
+          "composer": [{"family": "Bellini", "given": "Antonio"}],
+          "issued": {"date-parts": [[1791]]},
+          "title": "Concerto in G minor",
+          "medium": "CD",
+          "publisher": "Harmony Classics"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@chronicle_anon2023]", "expected": "(<em>The Daily Chronicle</em>, 2023)"},
+        {"markdown": "[@news_anon_bare2024]", "expected": "(‘Unsigned market notice’, 2024)"},
+        {"markdown": "[@chap_noauth2016]", "expected": "(‘Introduction’, 2016)"},
+        {"markdown": "[@conf_noauth2022]", "expected": "(‘Opening address’, 2022)"},
+        {"markdown": "[@journal_noauth2024]", "expected": "(‘Unsigned editorial’, 2024)"},
+        {"markdown": "[@web_noauth2023]", "expected": "(<em>Annual market overview</em>, 2023)"},
+        {"markdown": "[@composer_1791]", "expected": "(Bellini, 1791)"}
+      ],
+      "expected_bibliography": [
+        "<em>Annual market overview</em> (2023). Available at: https://example.org/overview (Accessed: 5 January 2024).",
+        "Bellini, A. (1791). <em>Concerto in G minor</em>. [CD]. Harmony Classics.",
+        "‘Introduction’ (2016). in Caldwell, N. and Vance, P. (eds.) <em>Essays in modern finance</em>. Edinburgh: Caledon Press, pp. 1–12.",
+        "‘Opening address’ (2022). in Brown, R. (ed.) <em>Proceedings of the FinTech Forum</em>. London: Northbridge Press, pp. 1–5.",
+        "<em>The Daily Chronicle</em> (2023). ‘Editorial on monetary policy’, 25 January. Available at: https://example.org/editorial (Accessed: 25 September 2023).",
+        "‘Unsigned editorial’ (2024). <em>Journal of Empirical Studies</em>, 60(1), pp. 1–2.",
+        "‘Unsigned market notice’ (2024). 10 May."
+      ]
+    },
+    {
+      "id": "legislation_optional_title_short",
+      "spec_ref": "statute, title-short, year-inside-title",
+      "items": [
+        {
+          "id": "act_short_2024",
+          "type": "legislation",
+          "title": "Clean Air Act 2024",
+          "title-short": "Clean Air Act",
+          "issued": {"date-parts": [[2024]]},
+          "URL": "https://example.org/clean-air-act"
+        },
+        {
+          "id": "act_legacy_2022",
+          "type": "legislation",
+          "title": "Digital Markets Act 2022",
+          "issued": {"date-parts": [[2022]]},
+          "URL": "https://example.org/digital-markets-act"
+        }
+      ],
+      "citations": [
+        {"markdown": "[@act_short_2024]", "expected": "(<em>Clean Air Act</em> 2024)"},
+        {"markdown": "[-@act_short_2024, sect. 3]", "expected": "(2024, sect. 3)"},
+        {"markdown": "[@act_legacy_2022]", "expected": "(<em>Digital Markets Act 2022</em>)"},
+        {"markdown": "[@act_legacy_2022, sect. 4]", "expected": "(<em>Digital Markets Act 2022</em>, sect. 4)"}
+      ],
+      "expected_bibliography": [
+        "<em>Clean Air Act 2024</em>. Available at: https://example.org/clean-air-act.",
+        "<em>Digital Markets Act 2022</em>. Available at: https://example.org/digital-markets-act."
+      ]
+    }
+  ]
+}
