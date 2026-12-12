@@ -14,7 +14,10 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc libxml2-utils jing
+          sudo apt-get install -y curl libxml2-utils jing
+          curl -fsSL https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-1-amd64.deb -o /tmp/pandoc.deb
+          sudo apt-get install -y /tmp/pandoc.deb
+          pandoc --version
 
       - name: Validate CSL XML well-formedness
         run: xmllint --noout harvard-manchester.csl

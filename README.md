@@ -100,7 +100,7 @@ Most sources map directly using Zotero's native UI fields. Use Zotero's Extra fi
 
 All fixture records in `tests/fixtures/` are synthetic, standalone bibliographic entries licensed under MIT.
 
-Requirements: `python3` (stdlib only), `pandoc` (3.x with `--citeproc`), `xmllint`, `jing` with the official CSL 1.0.2 RelaxNG schemas (`csl.rnc` and `csl-repository.rnc` from `citation-style-language/schema`), and optionally `node` with the `citeproc` npm package plus `locales-en-GB.xml` for cross-engine `citeproc-js` parity checks.
+Requirements: `python3` (stdlib only), `pandoc` (3.14 recommended; requires built-in `citeproc` 0.9+ for `is-numeric="locator"`), `xmllint`, `jing` with the official CSL 1.0.2 RelaxNG schemas (`csl.rnc` and `csl-repository.rnc` from `citation-style-language/schema`), and optionally `node` with the `citeproc` npm package plus `locales-en-GB.xml` for cross-engine `citeproc-js` parity checks.
 
 ```bash
 # Validate XML well-formedness and official CSL 1.0.2 RelaxNG schemas
